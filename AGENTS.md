@@ -11,8 +11,8 @@ This document describes how AI agents should work with this repository. The goal
 
 **Read next (by task)**
 
-- **Purpose, directories (`/charts`, `/components`, `/example`)** → [docs/agents/repository.md](docs/agents/repository.md)
-- **YAML, Helm, Kustomize** → [docs/agents/yaml-helm-kustomize.md](docs/agents/yaml-helm-kustomize.md)
+- **Purpose, directories (`/components`, `/example`)** → [docs/agents/repository.md](docs/agents/repository.md)
+- **YAML, Kustomize** → [docs/agents/yaml-kustomize.md](docs/agents/yaml-kustomize.md)
 - **What CI runs, required checks, when in doubt** → [docs/agents/ci-and-validation.md](docs/agents/ci-and-validation.md)
 - **RBAC security requirements and automated validation** → [docs/agents/rbac-security.md](docs/agents/rbac-security.md)
 - **Releases, tags, and `?ref=`** → [docs/agents/releases.md](docs/agents/releases.md)

@@ -4,9 +4,9 @@ This document provides AI agents with context on RBAC security requirements and 
 
 ## Background
 
-A security audit identified a **HIGH severity vulnerability (CVSS 9.1)** where the ArgoCD ClusterRole granted wildcard permissions on cluster-wide Secrets, Pods, and entire API groups. This created a cluster-admin-equivalent escalation path for anyone who could compromise a git repository tracked by ArgoCD.
+A security audit identified a **HIGH severity vulnerability (CVSS 9.1)** where the ArgoCD ClusterRole (historically shipped in this repository under `openshift-gitops.deploy/`; the ArgoCD deployment now lives in the [rhoso-gitops validated pattern](https://validatedpatterns.io/patterns/rhoso-gitops)) granted wildcard permissions on cluster-wide Secrets, Pods, and entire API groups. This created a cluster-admin-equivalent escalation path for anyone who could compromise a git repository tracked by ArgoCD.
 
-To prevent regression, automated CI validation fails pull requests containing dangerous RBAC patterns.
+To prevent regression, automated CI validation fails pull requests containing dangerous RBAC patterns. The historical fix is kept below as a reference.
 
 ## Security Rationale
 

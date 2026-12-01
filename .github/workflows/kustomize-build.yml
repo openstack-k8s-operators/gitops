@@ -31,7 +31,7 @@ jobs:
       # SHA256 of kustomize_v5.4.1_linux_amd64.tar.gz from upstream checksums.txt.
       # Bumping kustomize: set KUSTOMIZE_VERSION, download the new checksums.txt
       # from the release page, copy the sha256 for linux_amd64.tar.gz here.
-      # Mirrors the kubeconform pattern in helm-chart.yml (OSPRH-32418 / FIND-006).
+      # Kubeconform pattern with download integrity checks (OSPRH-32418 / FIND-006).
       KUSTOMIZE_SHA256: "3d659a80398658d4fec4ec4ca184b432afa1d86451a60be63ca6e14311fc1c42"
     steps:
       - name: Checkout
