@@ -197,6 +197,16 @@ patches:
         value:
           argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
           argocd.argoproj.io/sync-wave: "1"
+  # --- Wave 5: ClusterSecretStore for ArgoCD token sync (CRD lands with ESO at runtime) ---
+  - target:
+      group: external-secrets.io
+      kind: ClusterSecretStore
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+          argocd.argoproj.io/sync-wave: "5"
   - target:
       group: nmstate.io
       version: v1
