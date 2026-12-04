@@ -13,46 +13,30 @@ Red Hat encourages customers to use the Developer Preview release to provide fee
 In your `kustomization.yaml` and related resources, make sure to use
 a fixed reference `?ref=VALUE`, where `VALUE` is a hash or a tag.
 
-## Deploy the OpenShift GitOps Operator
+## Consume this repository
 
-### Option 1: Deploy automatically with the included helper playbook
-We provide a light playbook to facilitate the operator deployment and
-subsequent ArgoCD instance configuration.
+This repository is a **catalog of reusable kustomize components**: it does not
+deploy a whole RHOSO cloud by itself. Consume it by referencing remote
+components with a pinned tag, e.g.:
 
-[Read the playbook documentation](./openshift-gitops.deploy/README.md).
+```yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+components:
+  - https://github.com/openstack-k8s-operators/gitops/components/...?ref=TAG
+```
 
-### Option 2: Deploy manually with `oc apply` commands
-1. Create the namespace, operatorgroup and subscription:
-    ```shell
-    oc apply -k openshift-gitops.deploy/subscribe
-    ```
-1. Ensure that the namespace is present:
-    ```shell
-    oc get namespace openshift-gitops
-    ```
-1. Configure the RBAC and ArgoCD instance:
-    ```shell
-    oc apply -k openshift-gitops.deploy/enable
-    ```
-1. Ensure that the ArgoCD instance is running:
-    ```shell
-    oc -n openshift-gitops get argocd/openshift-gitops
-    ```
+For a **full RHOSO deployment** (GitOps/ArgoCD installation, secrets
+management, application orchestration, etc.), use the
+[rhoso-gitops validated pattern](https://validatedpatterns.io/patterns/rhoso-gitops)
+([source](https://github.com/validatedpatterns/rhoso-gitops)), which consumes
+this catalog.
 
-## Deploy the Vault Secrets Operator (VSO)
+## Secret management
 
-HashiCorp Vault is used to store secrets, and VaultStaticSecret are used to
-pull those secrets into OCP. 
-
-**Procedure**
-1. Create the subscription using ArgoCD:
-    ```shell
-    oc apply -f applications/vault-secrets-operator.yaml
-    ```
-
-**Links**
-* [Learn more about VSO](https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso).
-* [VSO on catalog.redhat.com](https://catalog.redhat.com/en/software/containers/hashicorp/vault-secrets-operator-bundle/64ddcd189d40d16b88133fd8)
+Secret management is not handled by this repository. Secrets must be stored
+in a secure service and never in Git; for the supported approach, see the
+[rhoso-gitops secret management documentation](https://validatedpatterns.io/patterns/rhoso-gitops/secret-management/).
 
 ## ArgoCD orchestration principles
 
@@ -65,7 +49,7 @@ The range -20;20 is reserved.
 ### PostDelete hooks
 
 PostDelete hooks run cleanup Jobs when ArgoCD Applications are deleted (e.g., orphaned
-PVCs, Vault resources). See [ArgoCD postDelete hooks](#argocd-postdelete-hooks)
+PVCs, secret-related resources). See [ArgoCD postDelete hooks](#argocd-postdelete-hooks)
 in Consume proposed components for available components and usage.
 
 ### Healthchecks
@@ -132,15 +116,13 @@ Deploys and configures the OpenStack data plane nodes. Covers [Installation Docu
 * `OpenStackDataPlaneNodeSet`  
 * `OpenStackDataPlaneDeployment`
 
-## What’s NOT covered by ArgoCD applications yet
+## What’s NOT covered by this repository
 
-### Dependencies installation
-
-Dependencies such as `MetalLB`, `NMState` and `Cert-Manager` are not deployed nor managed using ArgoCD Application yet.
-
-### Secret management and creation
-
-Secrets are to be stored within a secure service, such as HashiCorp Vault, and never in Git. Our main focus for now is on the RHOSO application slicing, we will provide an ArgoCD Application definition later.
+Dependencies (e.g. `MetalLB`, `NMState`, `Cert-Manager`) and secret management
+are not deployed by this repository. See
+[secret management in the rhoso-gitops validated pattern](https://validatedpatterns.io/patterns/rhoso-gitops/secret-management/);
+the full deployment orchestration is handled by the
+[rhoso-gitops validated pattern](https://validatedpatterns.io/patterns/rhoso-gitops).
 
 ## Consume proposed components
 
@@ -193,7 +175,7 @@ These annotations enable ArgoCD to determine the order that resources are create
 
 PostDelete hooks run Jobs after an ArgoCD Application is deleted. They perform
 cleanup that would otherwise not happen automatically when resources are removed,
-such as orphaned PersistentVolumeClaims, Vault-related resources, or
+such as orphaned PersistentVolumeClaims, secret-related resources, or
 operator-specific CRs. [Learn more about ArgoCD resource hooks](https://argo-cd.readthedocs.io/en/stable/user-guide/resource_hooks/).
 
 **Available components**
@@ -236,5 +218,6 @@ components:
 ## External resources
 
 1. [Official RHOSO documentation](https://docs.redhat.com/en/documentation/red_hat_openstack_services_on_openshift/18.0)
+1. [rhoso-gitops validated pattern](https://validatedpatterns.io/patterns/rhoso-gitops)
 1. [Official openshift-gitops documentation](https://www.redhat.com/en/technologies/cloud-computing/openshift/gitops)
 1. [Official ArgoCD documentation](https://argo-cd.readthedocs.io/en/stable/)

@@ -122,4 +122,4 @@ Consumers deploying through ArgoCD can equivalently use the Application's
 `spec.source.kustomize.patches` — that is how the rhoso-gitops validated
 pattern adjusts this component's resources without forking.
 
-[rhoso-gitops]: https://github.com/validatedpatterns-sandbox/rhoso-gitops
+[rhoso-gitops]: https://github.com/validatedpatterns/rhoso-gitops

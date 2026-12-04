@@ -26,7 +26,7 @@ Commit messages must follow:
 Where:
 
 - `type` is one of the standard types used in this organization (for example: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`).
-- `scope` is optional but recommended, and should reflect the affected area (for example: `charts`, `components`, `example`, or a more specific identifier).
+- `scope` is optional but recommended, and should reflect the affected area (for example: `components`, `example`, or a more specific identifier).
 - The short description is concise, in lowercase, and completes the sentence: “This commit will …”.
 
 Use commit bodies to explain **why** the change was made and any important context or trade‑offs.
@@ -83,7 +83,7 @@ When making changes, AI agents must:
 
 - Preserve existing behavior unless the change is explicitly intended to alter it.
 - Prefer minimal diffs that address the requested change without broad refactors.
-- Keep component and chart names, labels, and annotations consistent with existing patterns in this repo.
+- Keep component names, labels, and annotations consistent with existing patterns in this repo.
 - Avoid introducing organization‑specific secrets, credentials, or sensitive data into the repository.
 
 Whenever there is ambiguity about the correct pattern (for example, multiple existing styles in the same directory), agents should align with the most recent and most widely used pattern in that area of the repo.

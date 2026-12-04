@@ -12,28 +12,6 @@ updates:
       - "github-actions"
     open-pull-requests-limit: 10
 
-  # Python dependencies - root directory
-  - package-ecosystem: "pip"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    labels:
-      - "dependencies"
-      - "python"
-    open-pull-requests-limit: 10
-
-  # Python dependencies - openshift-gitops.deploy
-  - package-ecosystem: "pip"
-    directory: "/openshift-gitops.deploy"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    labels:
-      - "dependencies"
-      - "python"
-    open-pull-requests-limit: 10
-
   # Docker images in approve-installplan utility
   - package-ecosystem: "docker"
     directory: "/components/utilities/approve-installplan"
