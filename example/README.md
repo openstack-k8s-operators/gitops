@@ -26,5 +26,5 @@ by ArgoCD applications yet* or operator install procedures).
 | --------- | ---- |
 | [dependencies](./dependencies/) | OLM-related dependencies from the architecture repo (MetalLB, NMState, cert-manager, etc. are not modeled as Argo CD Applications here yet). |
 
-To deploy the Vault Secrets Operator via Argo CD, see the root `README.md` and
-`applications/vault-secrets-operator.yaml`.
+For secret management (Vault Secrets Operator, etc.), see the
+[rhoso-gitops secret management documentation](https://validatedpatterns.io/patterns/rhoso-gitops/secret-management/).

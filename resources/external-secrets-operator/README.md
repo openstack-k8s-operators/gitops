@@ -34,7 +34,7 @@ Point `spec.source.path` at:
 - `resources/external-secrets-operator` for the default (community) manifest, or
 - `resources/external-secrets-operator/redhat` for the Red Hat operator.
 
-Use pinned revisions and mirror the pattern in [`applications/external-secrets-operator.yaml`](https://github.com/openstack-k8s-operators/gitops/blob/feature/rhoso-apps-helm-chart/applications/external-secrets-operator.yaml) or [`applications/external-secrets-operator-redhat.yaml`](https://github.com/openstack-k8s-operators/gitops/blob/feature/rhoso-apps-helm-chart/applications/external-secrets-operator-redhat.yaml) (sync-wave, repo URL, `targetRevision`, `kustomize.components` with `?ref=` on remote component URLs).
+Use pinned revisions and mirror the pattern from the [rhoso-gitops validated pattern](https://validatedpatterns.io/patterns/rhoso-gitops) (sync-wave, repo URL, `targetRevision`, `kustomize.components` with `?ref=` on remote component URLs).
 
 ## Consuming as a component (remote)
 

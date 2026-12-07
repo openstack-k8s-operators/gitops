@@ -1,4 +1,4 @@
-# YAML, Helm, and kustomize invariants
+# YAML and kustomize invariants
 
 ## 3.1 General YAML rules
 
@@ -17,15 +17,7 @@ Consistency matters: when editing existing YAML, follow the surrounding style (i
 - Avoid using `latest` image tags or unpinned versions; prefer pinned tags or digests consistent with existing patterns in this repo.
 - Do not introduce cluster‑specific data (hostnames, IPs, secrets) into this repo. Keep it generic and parameterized so consuming GitOps repos can provide environment‑specific values.
 
-## 3.3 Helm charts (`/charts`)
-
-When modifying or adding charts:
-
-- Keep `Chart.yaml` and `values.yaml` well documented and minimal.
-- Validate charts using the commands defined in the GitHub Actions workflows for this repository (see those workflows for the exact `helm` or other invocations).
-- Avoid breaking changes to values unless strictly necessary; if unavoidable, document the change in chart docs and in commit messages.
-
-## 3.4 Kustomize components (`/components`, `/example`)
+## 3.3 Kustomize components (`/components`, `/example`)
 
 - Components should be **composable** and reusable across environments.
 - Use kustomize conventions consistently (e.g., `kustomization.yaml` naming, `resources` vs `components` vs `patches`).

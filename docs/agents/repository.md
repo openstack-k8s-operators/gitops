@@ -3,7 +3,7 @@
 ## Repository purpose and scope
 
 - This repository is a **catalog of reusable GitOps components** for OpenStack on Kubernetes.
-- It does **not** define whole clusters or full environment layouts; instead it provides building blocks (Helm charts and kustomize components) that will be consumed by other GitOps repos.
+- It does **not** define whole clusters or full environment layouts; instead it provides building blocks (kustomize components) that will be consumed by other GitOps repos, such as the [rhoso-gitops validated pattern](https://validatedpatterns.io/patterns/rhoso-gitops).
 
 When you modify this repository, you are changing **reusable building blocks**, not one-off cluster configs. Prefer conservative, backwards‑compatible changes.
 
@@ -11,10 +11,6 @@ When you modify this repository, you are changing **reusable building blocks**, 
 
 Follow these rules when reading or modifying files:
 
-- `/charts`
-  - Contains Helm charts or chart definitions.
-  - Keep charts **lint‑clean** and compatible with standard Helm tooling.
-  - Respect existing chart layout and values structure when extending.
 - `/components`
   - Contains **kustomize components**.
   - Treat this as the primary catalog of reusable manifests.

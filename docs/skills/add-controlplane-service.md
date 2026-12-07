@@ -104,7 +104,7 @@ See `/components/rhoso/controlplane/services/watcher/` for a complete working ex
 ## Related Documentation
 
 - [Repository structure](../agents/repository.md)
-- [YAML, Helm, and Kustomize conventions](../agents/yaml-helm-kustomize.md)
+- [YAML and Kustomize conventions](../agents/yaml-kustomize.md)
 - [CI and validation](../agents/ci-and-validation.md)
 - [OpenStackControlPlane CR reference](https://docs.redhat.com/en/documentation/red_hat_openstack_services_on_openshift/18.0/html/deploying_red_hat_openstack_services_on_openshift/assembly_creating-the-control-plane#ref_example-OpenStackControlPlane-CR_controlplane)
 
