@@ -22,9 +22,26 @@ spec:
                   metallb.universe.tf/loadBalancerIPs: 172.17.0.80
               spec:
                 type: LoadBalancer
-      ironicConductor:
-        replicas: 1
+      ironicConductors:
+        - replicas: 1
+          storageRequest: 10G
+          networkAttachments:
+            - baremetal
+          provisionNetwork: baremetal
       ironicInspector:
         replicas: 1
+        networkAttachments:
+          - baremetal
+        inspectionNetwork: baremetal
+        override:
+          service:
+            internal:
+              metadata:
+                annotations:
+                  metallb.universe.tf/address-pool: baremetal
+                  metallb.universe.tf/allow-shared-ip: baremetal
+                  metallb.universe.tf/loadBalancerIPs: 172.20.1.80
+              spec:
+                type: LoadBalancer
       ironicNeutronAgent:
         replicas: 1
