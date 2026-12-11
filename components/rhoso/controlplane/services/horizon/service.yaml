@@ -1,0 +1,13 @@
+---
+# https://docs.redhat.com/en/documentation/red_hat_openstack_services_on_openshift/18.0/extend-con_configure_the_dashboard
+apiVersion: core.openstack.org/v1beta1
+kind: OpenStackControlPlane
+metadata:
+  name: openstack-control-plane
+spec:
+  horizon:
+    enabled: true
+    template:
+      secret: osp-secret
+      horizonAPI:
+        replicas: 3

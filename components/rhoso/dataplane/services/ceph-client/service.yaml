@@ -1,0 +1,12 @@
+---
+# https://docs.redhat.com/en/documentation/red_hat_openstack_services_on_openshift/18.0/configure-con_data_plane_services
+# https://docs.redhat.com/en/documentation/red_hat_openstack_services_on_openshift/18.0/configure-proc_creating_and_enabling_a_custom_service
+apiVersion: dataplane.openstack.org/v1beta1
+kind: OpenStackDataPlaneService
+metadata:
+  name: ceph-client
+  namespace: openstack
+spec:
+  label: dataplane-deployment-ceph-client
+  edpmServiceType: ceph-client
+  playbook: osp.edpm.ceph_client

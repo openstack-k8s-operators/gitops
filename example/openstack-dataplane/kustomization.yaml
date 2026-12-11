@@ -6,8 +6,15 @@ components:
   # Remote refs (for CI/ArgoCD):
   - https://github.com/openstack-k8s-operators/gitops/components/argocd/annotations?ref=v0.3.6
   - https://github.com/openstack-k8s-operators/gitops/components/rhoso/dataplane?ref=v0.3.6
+  # - https://github.com/openstack-k8s-operators/gitops/components/rhoso/dataplane/services/ceph-client?ref=v0.3.6
   # Local paths (for "kustomize build" testing):
   # - ../../components/argocd/annotations
   # - ../../components/rhoso/dataplane
+  - ../../components/rhoso/dataplane/services/ceph-client
+
+patches:
+  - path: ceph-client-patch.yaml
+    target:
+      kind: OpenStackDataPlaneNodeSet
 
 # Add needed patches according to your infrastructure
