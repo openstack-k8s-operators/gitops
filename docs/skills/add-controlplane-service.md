@@ -12,9 +12,21 @@ When an AI agent or contributor needs to add a new service component to `/compon
 
 ## Prerequisites
 
+- **Target RHOSO version** (e.g., `18.0`, `19.0`) — **required, no default**. If not provided in the prompt/branch/PR/issue, STOP and ask the user. See [RHOSO version handling](../../agents/rhoso-versions.md). Every doc URL and CRD field below is version-scoped.
 - Service name (kebab-case, e.g., `barbican`, `designate`, `octavia`)
-- Understanding of the service's configuration requirements
-- Red Hat OpenStack Services on OpenShift documentation link for the service (if available)
+- Understanding of the service's configuration requirements for that RHOSO version
+- Red Hat OpenStack Services on OpenShift documentation link for the service **for that version**
+
+> **Requirement — Red Hat Documentation MCP (agent-agnostic):** the `red-hat-documentation` MCP server (`https://docs-mcp.api.redhat.com/mcp`) exposing `redhat_docs_search` / `redhat_docs_fetch` must be available and is the source of truth for RHOSO docs/CRDs. Verify via your agent's MCP server / available tools list and a `redhat_docs_search` smoke test for `RHOSO <VERSION> control plane`. If unavailable, stop and report it.
+
+### 0. Resolve and record the target version
+
+```bash
+RHOSO_VERSION="<x.y>"  # e.g., 18.0 — required, no default
+```
+
+- Resolve per [rhoso-versions.md](../../agents/rhoso-versions.md) priority (explicit prompt > branch/PR/issue > `?ref=` hint > ask).
+- Restate the resolved version in your reply/plan and use it for all docs/MCP queries. Do not mix versions.
 
 ## Steps
 
@@ -46,8 +58,9 @@ Create `components/rhoso/controlplane/services/${SERVICE_NAME}/service.yaml`:
 
 ```yaml
 ---
-# https://docs.redhat.com/en/documentation/red_hat_openstack_services_on_openshift/18.0/html-single/...
-# TODO: Replace with actual documentation link for this service
+# https://docs.redhat.com/en/documentation/red_hat_openstack_services_on_openshift/${RHOSO_VERSION}/html-single/...
+# Resolved RHOSO_VERSION=${RHOSO_VERSION} — doc link must be for this version; verified via Red Hat Documentation MCP
+# TODO: Replace with actual documentation link for this service and version
 apiVersion: core.openstack.org/v1beta1
 kind: OpenStackControlPlane
 metadata:
@@ -106,7 +119,7 @@ See `/components/rhoso/controlplane/services/watcher/` for a complete working ex
 - [Repository structure](../agents/repository.md)
 - [YAML and Kustomize conventions](../agents/yaml-kustomize.md)
 - [CI and validation](../agents/ci-and-validation.md)
-- [OpenStackControlPlane CR reference](https://docs.redhat.com/en/documentation/red_hat_openstack_services_on_openshift/18.0/html/deploying_red_hat_openstack_services_on_openshift/assembly_creating-the-control-plane#ref_example-OpenStackControlPlane-CR_controlplane)
+- [OpenStackControlPlane CR reference — resolve for $RHOSO_VERSION via MCP](https://docs.redhat.com/en/documentation/red_hat_openstack_services_on_openshift/${RHOSO_VERSION}/html/deploying_red_hat_openstack_services_on_openshift/assembly_creating-the-control-plane#ref_example-OpenStackControlPlane-CR_controlplane) — search/fetch with `redhat_docs_search` filtered to the target version
 
 ## Notes for AI Agents
 
