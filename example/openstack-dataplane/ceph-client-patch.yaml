@@ -1,0 +1,40 @@
+---
+# https://docs.redhat.com/en/documentation/red_hat_openstack_services_on_openshift/18.0/configure-con_data_plane_services
+# Enable ceph-client to configure data plane nodes as Ceph clients.
+# Must be included between install-os and configure-os, and extraMounts
+# provides ceph-conf-files Secret to /etc/ceph.
+apiVersion: dataplane.openstack.org/v1beta1
+kind: OpenStackDataPlaneNodeSet
+metadata:
+  name: example-nodeset
+  namespace: openstack
+spec:
+  nodeTemplate:
+    extraMounts:
+      - extraVolType: Ceph
+        volumes:
+          - name: ceph
+            secret:
+              secretName: ceph-conf-files
+        mounts:
+          - name: ceph
+            mountPath: /etc/ceph
+            readOnly: true
+  services:
+    - redhat
+    - bootstrap
+    - download-cache
+    - configure-network
+    - validate-network
+    - install-os
+    - configure-os
+    - ssh-known-hosts
+    - run-os
+    - reboot-os
+    - install-certs
+    - ceph-client
+    - ovn
+    - neutron-metadata
+    - libvirt
+    - nova
+    - telemetry
